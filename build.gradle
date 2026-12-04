@@ -1,0 +1,32 @@
+plugins {
+    id 'java'
+    alias(libs.plugins.springBoot)
+    alias(libs.plugins.springDependencyManagement)
+}
+
+group = 'org.example'
+version = '1.0.0'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation libs.springBootStarterWebmvc
+    implementation libs.springBootStarterDataJpa
+    implementation libs.springBootStarterValidation
+    implementation libs.springBootStarterSecurityOauth2ResourceServer
+    implementation libs.mapstruct
+    implementation libs.springdocOpenapiStarterWebmvcUi
+    implementation libs.jacksonDatabindNullable
+
+    compileOnly libs.lombok
+    annotationProcessor libs.lombok
+    annotationProcessor libs.mapstructProcessor
+    runtimeOnly libs.postgresql
+}

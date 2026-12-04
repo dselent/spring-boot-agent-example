@@ -1,0 +1,17 @@
+# Runtime, security, and known limits
+
+## Runtime facts
+
+- [application.properties](../../src/main/resources/application.properties) defaults `APP_PROFILE` to `local` and binds `SHOP_DB_URL`, `SHOP_DB_USER`, and `SHOP_DB_PASSWORD` with blank fallbacks. All profiles run startup DDL and use Hibernate schema validation with Open Session in View disabled. [application-local.properties](../../src/main/resources/application-local.properties) supplies the Docker Compose datasource defaults when `local` is active. [Compose](../../compose.yaml) supplies PostgreSQL 17 with a loopback port, a named volume, and a readiness check. The [README](../../README.md) describes local startup and the PostgreSQL 14+ requirement.
+- [NoSecurityConfig](../../src/main/java/org/example/shopping/config/NoSecurityConfig.java) permits requests without credentials outside the `secure` profile. Both chains are stateless with CSRF disabled. [SecurityConfig](../../src/main/java/org/example/shopping/config/SecurityConfig.java) uses issuer discovery and validates bearer JWT issuer and audience in the secure profile. Set `JWT_ISSUER` and `JWT_AUDIENCE` for that profile. Scopes and roles map to authorities. Secure user and order ownership uses an issuer-managed string claim named `shop_user_id`. The issuer-assigned `ADMIN` or `Admin` app role grants access to all shopping operations without a shopping identity claim. The order write lock protects the ownership recheck for replacement and deletion. See the [README](../../README.md) for the claim format and route behavior.
+- Swagger UI and the OpenAPI JSON are available for local use. Under `secure`, both are public and the spec documents bearer authentication. See the exact matchers in [SecurityConfig](../../src/main/java/org/example/shopping/config/SecurityConfig.java).
+- [application.properties](../../src/main/resources/application.properties) configures Spring Boot console logging. Logging uses readable text when `local` is active and Logstash JSON with application and profile fields when `local` is inactive. Set `LOG_LEVEL_APP` for the shopping package and `LOG_LEVEL_ROOT` for the root logger. Both default to `INFO`.
+- PostgreSQL and the optional identity provider are the observed runtime integrations. This tree contains no monitoring setup, CI workflow, or production deployment definition. Use the application startup logs and HTTP responses for local diagnosis.
+
+## Gaps and inconsistencies
+
+- The secure chain enables Spring Security's default CORS integration and permits the configured health, Actuator, public, and documentation paths. The application provides shopping controllers and springdoc routes. It has no custom CORS bean, health controller, or Actuator dependency.
+- The HTML and JSON documentation routes are explicitly allowlisted. The default YAML URL `/v3/api-docs.yaml` is outside `/v3/api-docs/**` and requires bearer authentication under the secure profile.
+- Startup creates missing tables and indexes and refreshes triggers. Databases with legacy columns or constraints require a separate migration. The project has no migration history or runner.
+- Lists are unpaginated. Order writes look up products line by line. These are observable tradeoffs in the example. Expected scale and performance budgets are undocumented.
+- Production identity settings, authorization policy, deployment topology, and supported database upgrade paths require confirmation. Verification gaps and candidate improvements are tracked in the [verification reference](../references/verification.md).
