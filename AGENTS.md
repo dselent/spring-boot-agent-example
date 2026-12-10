@@ -8,7 +8,7 @@ This single Gradle module is a reusable Java shopping API example for users, pro
 2. Read the selected skill and its relevant knowledge and technical references before making changes that depend on them. Follow their links into representative production code.
 3. Use the planning template for changes that span multiple boundaries or need a compatibility decision. Use the linked live code and Postman collection as examples.
 
-When generating a new Spring Boot REST backend from this example, follow the [starter REST API skill](spring-boot-agent-starter/.agents/skills/extend-rest-api/SKILL.md). Use the [core collection](.postman/Shopping%20API.postman_collection.json) and [secure profile collection](.postman/Shopping%20API%20Secure%20Profile.postman_collection.json) as examples of how to organize executable tests around the new service's contract.
+When recreating this project, follow [Reproduce the Shopping API](.agents/skills/reproduce-shopping-api/SKILL.md). When generating a Spring Boot REST backend with a different domain or contract, follow the [starter REST API skill](spring-boot-agent-starter/.agents/skills/extend-rest-api/SKILL.md). Use the [core collection](postman/collections/Shopping%20API.postman_collection.json) and [secure profile collection](postman/collections/Shopping%20API%20Secure%20Profile.postman_collection.json) as examples of how to organize executable tests around the new service's contract.
 
 Ground reusable guidance in executable source, configuration, and verified behavior. Preserve applicable Javadoc contracts. Treat implementation comments, comment banners, and commented-out snippets as optional context.
 

@@ -1,0 +1,4 @@
+FROM postgres:17
+
+COPY src/main/resources/schema.sql /docker-entrypoint-initdb.d/01-schema.sql
+COPY src/main/resources/populate.sql /docker-entrypoint-initdb.d/02-populate.sql

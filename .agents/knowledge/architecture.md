@@ -3,7 +3,7 @@
 ## Module layout
 
 - The project is a single Java module declared in [settings.gradle](../../settings.gradle). [build.gradle](../../build.gradle) sets source and target compatibility to Java 17 and uses the invoking JDK. [Gradle wrapper properties](../../gradle/wrapper/gradle-wrapper.properties) identify Gradle 9.2.0.
-- The [catalog](../../gradle/libs.versions.toml) declares Spring Boot 4.0.5, Spring dependency management 1.1.7, MapStruct 1.6.3, and springdoc 3.0.3. Boot manages starter, PostgreSQL driver, and Lombok versions. MapStruct and Lombok run during Java compilation.
+- The [catalog](../../gradle/libs.versions.toml) declares the Spring Boot, Spring dependency management, MapStruct, springdoc, and Jackson nullable module versions. Boot manages starter, PostgreSQL driver, and Lombok versions. MapStruct and Lombok run during Java compilation. [AppConfig](../../src/main/java/org/example/shopping/config/AppConfig.java) registers the Jackson 3 nullable module. User update requests use a nullable Boolean for `disabled`.
 - [ShoppingApplication](../../src/main/java/org/example/shopping/ShoppingApplication.java) starts Boot, scans configuration properties, and is the root of component scanning. Java code lives under `org.example.shopping`. [Resources](../../src/main/resources) contains runtime properties, schema setup, and custom SQL.
 
 ## Request and data flow

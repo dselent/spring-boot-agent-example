@@ -1,6 +1,6 @@
 ---
 name: investigate-and-verify
-description: Reproduce shopping API failures and verify fixes or refactors using Gradle, PostgreSQL, OpenAPI, and the repository's Postman collection.
+description: Reproduce Shopping API failures and verify changes or recreated projects using Gradle, PostgreSQL, OpenAPI, and the core and secure Postman collections.
 ---
 
 # Investigate and verify
@@ -15,6 +15,8 @@ Use for a reported failure, regression, or verification request. Start with the 
 For controller advice and request-validation changes, use the [HTTP error checks](../../references/verification.md#http-error-checks). Exercise both MVC validation paths when the shared advice changes and compare the returned problem details with the generated schema.
 
 For controller or console logging changes, use the [logging checks](../../references/verification.md#logging-checks). Verify log levels and compare local text with non-local JSON using the same handled HTTP error.
+
+For a recreated project, run the [reproduction checks](../../references/verification.md#reproduction-checks) in the target directory. Verify the source and target independently of a developer's ignored local properties and existing database volume.
 
 For soft deletion, query PostgreSQL to confirm retained rows have `deleted = true`. For order replacement, verify that replacing lines for the same user keeps `created_at` and advances `updated_at` and the version. Change a catalog price before replacing the lines to verify that existing lines retain their captured prices and replacement lines capture the current price. Check that a failed replacement rolls back both the parent row and line changes. Confirm reads and totals include active lines only.
 

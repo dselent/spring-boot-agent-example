@@ -1,6 +1,6 @@
 ---
 name: change-persistence
-description: Change a shopping entity, PostgreSQL schema, repository, or named SQL query while preserving transaction and order data invariants.
+description: Change a shopping entity, PostgreSQL schema, repository, or named SQL query, or seed a fresh local database with required test fixtures while preserving data and transaction invariants.
 ---
 
 # Change persistence
@@ -21,3 +21,10 @@ When adding or changing an entity mapping, make sure the entity defines a `publi
 For soft-delete changes, keep entity removals and orphan removals as updates, preserve active-reference checks, and filter deleted rows in both JPA and named SQL. Bulk deletion APIs can bypass entity removal mappings. Follow the examples in [data and rules](../../knowledge/data-and-rules.md).
 
 Complete with aligned mappings and SQL, reported database evidence, and explicit decisions about compatibility with existing data.
+
+## Initial test data
+
+- Use `populate.sql` when a test needs records before its first request, such as users whose database IDs must already match issued JWT claims. For fixtures the collection can create and clean up itself, keep setup in Postman and capture IDs from API responses.
+- Follow the [existing seed script](../../../src/main/resources/populate.sql). Keep the required inserts in one transaction, insert referenced rows before dependent rows, and let PostgreSQL assign IDs and defaults. When tests need predictable IDs, document the fresh sequence assumption and insert those rows in the expected order. For secure Postman users, document the generated IDs and matching string `shop_user_id` claims in the [setup instructions](../../../README.md#postman-verification). Keep credentials and tokens outside the script.
+- Follow the [database Dockerfile](../../../Dockerfile.postgres) and [Compose service](../../../compose.yaml). Package the shared schema as `/docker-entrypoint-initdb.d/01-schema.sql` and the seed as `02-populate.sql` in the same directory. PostgreSQL runs those files when it initializes a fresh volume. Keep the test seed scoped to the local database image and preserve Spring's schema initialization for other datasources. Use a separate data-preserving procedure if an existing database needs fixtures.
+- Build and start the image with a disposable fresh volume. Query PostgreSQL for the expected rows, IDs, and defaults, then restart with the same volume and check that the rows were retained without duplicates. When fixture IDs matter, check that the next normal insert receives the expected generated ID.

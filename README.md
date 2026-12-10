@@ -6,25 +6,27 @@ Coding agents can start with the [project agent guide](AGENTS.md).
 
 ## Run locally
 
-Use JDK 17 or newer. The Gradle wrapper is included. Start PostgreSQL with Docker Compose and then start Spring Boot:
+Use JDK 17 or newer. The Gradle wrapper is included. On a fresh checkout, copy [application-local-template.properties](src/main/resources/application-local-template.properties) to `src/main/resources/application-local.properties` and replace the username and password placeholders with the local values from [Compose](compose.yaml). Keep the copied file local. Start PostgreSQL with Docker Compose and then start Spring Boot.
 
 ```powershell
-docker compose up -d --wait
+docker compose up -d --build --wait
 .\gradlew.bat bootRun --args="--spring.profiles.active=local"
 ```
 
-The app uses `local` by default and accepts `APP_PROFILE` to select a profile. The `local` profile supplies the Docker Compose datasource defaults. When `local` is inactive or you use a different database, point `SHOP_DB_URL`, `SHOP_DB_USER`, and `SHOP_DB_PASSWORD` at a dedicated, existing PostgreSQL 14+ database. The app applies `schema.sql` at startup and Hibernate validates its mappings against the schema in every profile.
+The app uses `local` by default and accepts `APP_PROFILE` to select a profile. You can also supply `SHOP_DB_URL`, `SHOP_DB_USER`, and `SHOP_DB_PASSWORD` directly. Match the JDBC URL to Compose's published host port, or point these variables at a dedicated, existing PostgreSQL 14+ database. Set them when `local` is inactive. The app applies `schema.sql` at startup and Hibernate validates its mappings against the schema in every profile.
+
+The Compose database image packages [schema.sql](src/main/resources/schema.sql) and [populate.sql](src/main/resources/populate.sql). PostgreSQL runs them in that order when it initializes a new data volume. Existing volumes keep their data when you rebuild the image.
 
 ## Postman verification
 
-Import [Shopping API.postman_collection.json](.postman/Shopping%20API.postman_collection.json) and run it in order with the Collection Runner against a disposable database. Set `baseUrl` if the app is listening somewhere other than `http://localhost:8080`. The collection covers all 16 controller operations, including validation and problem details, duplicate emails, protected references, price snapshots, order replacement rollback, and soft deletes. Each resource folder creates and cleans up its own fixtures. For a core run with the `secure` profile active, set `jwt` to a valid administrator token.
+Import [Shopping API.postman_collection.json](postman/collections/Shopping%20API.postman_collection.json) and run it in order with the Collection Runner or Newman against a disposable database. Set `baseUrl` if the app is listening somewhere other than `http://localhost:8080`. If you select the [environment template](postman/environments/New_Environment.postman_environment.json), fill in `baseUrl` because the blank environment value overrides the collection default. The collection covers all 16 controller operations, including validation and problem details, duplicate emails, protected references, price snapshots, order replacement rollback, and soft deletes. Each resource folder creates and cleans up its own fixtures. For a core run with the `secure` profile active, set `jwt` to a valid administrator token.
 
-Import [Shopping API Secure Profile.postman_collection.json](.postman/Shopping%20API%20Secure%20Profile.postman_collection.json) for authentication and ownership checks. Start the app with the `secure` profile and a test issuer. Provision two distinct disposable shopping accounts through `POST /api/users` before the run. Use their returned IDs when assigning the issuer-managed identities and setting the Postman environment values.
+Import [Shopping API Secure Profile.postman_collection.json](postman/collections/Shopping%20API%20Secure%20Profile.postman_collection.json) for authentication and ownership checks. Start the app with the `secure` profile, `JWT_ISSUER` pointing to a test issuer that exposes discovery metadata and signing keys, and `JWT_AUDIENCE` including the audience of the test API. A fresh Compose database seeds Postman Owner (`postman-owner@example.com`) as user `1` and Postman Other (`postman-other@example.com`) as user `2`. If your test database lacks these fixtures, create two disposable accounts through `POST /api/users` and use their returned IDs. Set the Postman user ID variables and the issuer-managed identities to match the chosen accounts.
 
 | Variable | Value |
 | --- | --- |
 | `baseUrl` | Base URL of the secure app, with no trailing slash |
-| `ownerUserId`, `otherUserId` | IDs of the two active test users |
+| `ownerUserId`, `otherUserId` | `1` and `2` on a freshly seeded Compose database, respectively |
 | `ownerJwt`, `otherJwt` | Non-admin tokens whose string `shop_user_id` claims match the respective user IDs |
 | `adminJwt` | Token with the `ADMIN` or `Admin` role and no `shop_user_id` |
 | `unmappedJwt` | Non-admin token without a `shop_user_id` claim |
