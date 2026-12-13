@@ -1,11 +1,13 @@
 ---
 name: reproduce-shopping-api
-description: Recreate the existing Shopping API as a runnable Spring Boot project from this reference checkout, preserving its design, implementation, PostgreSQL setup, OpenAPI contract, and Postman collections.
+description: Reconstruct the Shopping API package design from a portable inventory, or reproduce its runnable implementation, PostgreSQL setup, OpenAPI contract and Postman collections from the reference checkout.
 ---
 
 # Reproduce the Shopping API
 
-For a backend with a different domain or contract, use the [generic starter](../../../spring-boot-agent-starter/.agents/INDEX.md) and use the shopping source as an example.
+For the package design, start with the [Shopping package inventory and worked paths](assets/package-design.md) inside this skill. It includes the scan root, every top-level Java type, their package responsibilities, a transactional update, an aggregate and the JDBC projection. Carry the whole skill directory when reusing the inventory on its own.
+
+For a backend with a different domain or contract, use the [starter REST skill](../../../spring-boot-agent-starter/.agents/skills/extend-rest-api/SKILL.md). For an exact runnable Shopping reproduction, use the reference artifacts and steps below.
 
 1. Locate the reference checkout and an isolated target directory. Read the [project guide](../../../AGENTS.md), [architecture](../../knowledge/architecture.md), [data rules](../../knowledge/data-and-rules.md), and [runtime configuration](../../knowledge/runtime-and-limits.md). Use the [implementation references](../../references/implementation.md) to trace contracts through controllers, both service layers, and persistence. An exact reproduction requires access to the source and test artifacts.
 2. Copy the executable artifacts listed below. Preserve package names, dependency versions, routes, schemas, and behavior unless the prompt requests a change. Apply any requested adaptations across source, configuration, contracts, and tests. PostgreSQL listens on container port 5432. A reusable project can also publish host port 5432. Keep the published host port and local JDBC template aligned.

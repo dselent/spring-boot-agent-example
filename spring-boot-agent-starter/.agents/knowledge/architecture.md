@@ -1,11 +1,7 @@
 # Architecture and stack
 
-| Topic | Project details |
-| --- | --- |
-| Build and versions | <JDK, Spring Boot, Gradle or Maven, and build files> |
-| Modules and entry points | <modules, base packages, and application classes> |
-| Request flow | <HTTP entry points, validation, services, mapping, and persistence> |
-| Boundaries | <ownership of transactions, domain logic, and HTTP error handling> |
-| Design decisions | <ADR paths or equivalent documentation> |
+Use a single Java module and place the Spring Boot entry point directly in the base package. The reference layout uses Java 17, Gradle, Spring MVC, Lombok, MapStruct, JPA, PostgreSQL and springdoc. The [portable package design](../skills/extend-rest-api/assets/package-design.md) gives the directory tree, a concrete resource, and the extra packages for aggregates and named SQL.
 
-See [implementation conventions](../references/implementation.md) for source examples.
+Controllers use application service interfaces. Application implementations convert requests to domain inputs and domain results to responses. Domain implementations own rules, transactions and persistence access. Map entities and lazy associations before returning domain values. A custom JDBC read can return a domain projection directly from a row mapper.
+
+When adopting this starter, record the chosen base package, application class, main resources and any contract-driven departures here. Link representative files from the [implementation reference](../references/implementation.md) once they exist.

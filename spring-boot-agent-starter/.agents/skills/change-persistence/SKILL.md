@@ -5,7 +5,7 @@ description: Change a Spring Boot persistence mapping, datastore schema, reposit
 
 # Change persistence
 
-Read [data and rules](../../knowledge/data-and-rules.md) and [implementation conventions](../../references/implementation.md).
+For a new resource, put its JPA type in `entity`, its Spring Data interface in `repository` and its entity-to-domain mapper in `mapper.domainentity`. Build or mutate entities and map results in the transactional implementation in `service.domain.impl`. For named JDBC reads, put the SQL in `src/main/resources/sql/` and the row-to-domain projection mapper in `extractor`. The starter's [package tree and worked PUT](../extend-rest-api/assets/package-design.md) show how these pieces connect. Consult [data and rules](../../knowledge/data-and-rules.md) for target-specific constraints.
 
 1. Trace the write or read from its service entry point. Identify affected constraints and existing data compatibility.
 2. Align storage definitions, mappings, and queries. Bind external query values using the datastore client's parameter API.

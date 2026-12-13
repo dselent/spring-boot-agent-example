@@ -12,7 +12,15 @@ When recreating this project, follow [Reproduce the Shopping API](.agents/skills
 
 Ground reusable guidance in executable source, configuration, and verified behavior. Preserve applicable Javadoc contracts. Treat implementation comments, comment banners, and commented-out snippets as optional context.
 
-Application packages are under [Java sources](src/main/java/org/example/shopping). Controllers call application services, which map HTTP DTOs and delegate to transactional domain services. Domain services map entities inside the transaction and return domain objects. PostgreSQL startup DDL and custom queries are under [resources](src/main/resources).
+## Package design
+
+Place `ShoppingApplication` at the scan root, `src/main/java/org/example/shopping/`. Group resources by layer. User, Product and Order each have types in the shared packages below. Order owns its item types. Use the [Shopping package inventory](.agents/skills/reproduce-shopping-api/assets/package-design.md) for every concrete package and class, including shared configuration and the JDBC summary path.
+
+- `controller` validates the HTTP request and calls an interface in `service.application`. Public API records live in `dto.request.post`, `dto.request.put` and `dto.response`, with shared nested inputs in `dto.request`.
+- `service.application.impl` uses the request and response mappers in `mapper.dtodomain` and delegates to an interface in `service.domain`. Inputs and results crossing that interface use types from `domain`.
+- `service.domain.impl` owns the transaction, resolves relationships and calls `repository`. It maps JPA types from `entity` with `mapper.domainentity` before returning. A named JDBC read uses an `extractor` row mapper to return a domain projection.
+
+For a different domain, substitute the new base package and resource names using the starter's [portable package tree and worked update](spring-boot-agent-starter/.agents/skills/extend-rest-api/assets/package-design.md). Its examples can be used in an empty repository. The [Shopping Java sources](src/main/java/org/example/shopping) and [resources](src/main/resources) show the corresponding implementation here.
 
 ## Mapper conventions
 

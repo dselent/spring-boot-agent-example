@@ -5,6 +5,7 @@ Start with the [root guide](../AGENTS.md). Use the task routes below and load on
 | Task | Start here | Then consult |
 | --- | --- | --- |
 | Recreate this Shopping API in another directory | [Reproduce the Shopping API](skills/reproduce-shopping-api/SKILL.md) | [Verification commands](references/verification.md) |
+| Reconstruct the Java package and resource layout | [Shopping package inventory and worked paths](skills/reproduce-shopping-api/assets/package-design.md) | [Portable starter for a different domain](../spring-boot-agent-starter/.agents/skills/extend-rest-api/SKILL.md) |
 | Understand the module and its boundaries | [Project knowledge](knowledge/INDEX.md) | [Implementation conventions](references/implementation.md) for source examples |
 | Create a custom exception | [Custom exceptions](skills/extend-rest-api/SKILL.md#custom-exceptions) | [ResourceNotFoundException](../src/main/java/org/example/shopping/exception/ResourceNotFoundException.java) |
 | Change shared HTTP error handling | [Extend the REST API](skills/extend-rest-api/SKILL.md) | [Controller advice](references/implementation.md#controller-advice) and [HTTP error checks](references/verification.md#http-error-checks) |

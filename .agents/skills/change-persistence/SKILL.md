@@ -7,6 +7,8 @@ description: Change a shopping entity, PostgreSQL schema, repository, or named S
 
 Start with the affected table or query, required data behavior, and whether the target must support a database with existing rows. Read [data and rules](../../knowledge/data-and-rules.md), [implementation conventions](../../references/implementation.md), and the [startup schema decision](../../../docs/adr/0002-schema-bootstrap.md). Use a disposable PostgreSQL database for runtime checks.
 
+When laying out persistence from scratch, use the [package inventory and JDBC example](../reproduce-shopping-api/assets/package-design.md). Place entities in `entity`, persistence interfaces or JDBC readers in `repository`, entity mappers in `mapper.domainentity` and JDBC row mappers in `extractor`.
+
 Follow [service method readability](../../references/implementation.md#service-method-readability) when editing domain service implementations.
 
 1. Trace the repository call from the domain service. For schema-backed changes, align DDL, entity mappings, database-generated values, and any affected DTOs. Treat the startup script as bootstrap. If older databases must upgrade, agree on a migration and verification path before changing persistence.

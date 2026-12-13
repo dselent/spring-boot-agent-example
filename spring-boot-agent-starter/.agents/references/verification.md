@@ -1,11 +1,12 @@
 # Verification
 
-Run from <working directory> with <required JDK and local prerequisites>.
+For the reference single-module build, run the wrapper from the project root with a JDK compatible with the chosen Gradle version and Java 17 target.
 
 | Check | Command or procedure |
 | --- | --- |
-| Build and configured checks | <wrapper build command for supported shells> |
-| Focused tests | <unit and integration test commands> |
+| Build, annotation processing and Javadoc | `./gradlew build javadoc` or `.\gradlew.bat build javadoc` |
+| Focused tests | Run the relevant test task, e.g. `./gradlew test --tests 'package.ClassName'` when the module has Gradle tests. |
+| New module package layout | Compare one generated resource and any optional SQL projection with the [package tree and worked PUT](../skills/extend-rest-api/assets/package-design.md). Trace the service interfaces, mapper calls and transaction using the actual sources. |
 | Local startup | <dependency startup and application run commands> |
 | HTTP contract | [Postman verification](#postman-verification) and the generated OpenAPI contract, if available |
 | Persistence | <disposable database setup and migration or integrity checks> |

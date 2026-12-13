@@ -22,6 +22,8 @@ For documentation-only edits, verify relative links and validate each edited ski
 
 ## Reproduction checks
 
+- Compare the target's declared packages and top-level types with the [Shopping package inventory](../skills/reproduce-shopping-api/assets/package-design.md). Follow a product update and the order summary read in the target sources to verify service interfaces, mapper directions and transaction ownership.
+
 - Compare the controller method and path pairs, the generated OpenAPI operations, and the successful shopping requests in the core collection. Expect 16 operations. Treat saved shared-error requests as separate HTTP checks. Verify that the secure spec adds `bearerAuth` and documents HTTP 401 on the shopping routes.
 - Record request and assertion failures for both collections. On a newly seeded database, verify after each run that only the two seeded users remain active and that soft-deleted fixture rows are retained. The secure collection covers the role and ownership matrix even when the core collection runs with an administrator JWT.
 - Verify that a new local PostgreSQL data directory contains users 1 and 2 and generates ID 3 for the next user. Restart with the same data directory and check that initialization preserves existing data. Spring's bootstrap runs at each app startup, and the Docker entrypoint runs the seed only on first initialization.

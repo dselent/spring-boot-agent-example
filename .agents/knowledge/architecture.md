@@ -6,6 +6,8 @@
 - The [catalog](../../gradle/libs.versions.toml) declares the Spring Boot, Spring dependency management, MapStruct, springdoc, and Jackson nullable module versions. Boot manages starter, PostgreSQL driver, and Lombok versions. MapStruct and Lombok run during Java compilation. [AppConfig](../../src/main/java/org/example/shopping/config/AppConfig.java) registers the Jackson 3 nullable module. User update requests use a nullable Boolean for `disabled`.
 - [ShoppingApplication](../../src/main/java/org/example/shopping/ShoppingApplication.java) starts Boot, scans configuration properties, and is the root of component scanning. Java code lives under `org.example.shopping`. [Resources](../../src/main/resources) contains runtime properties, schema setup, and custom SQL.
 
+For the full list of files by package and where to place them in an empty module, use the [Shopping package inventory](../skills/reproduce-shopping-api/assets/package-design.md). Its worked write and projection paths can be read independently of this checkout.
+
 ## Request and data flow
 
 1. Spring MVC controllers validate requests with Jakarta Bean Validation and call an interface in `service.application`. Routes are grouped by [ApiPathConstants](../../src/main/java/org/example/shopping/constants/ApiPathConstants.java).
